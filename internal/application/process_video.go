@@ -79,7 +79,7 @@ func (uc *ProcessVideo) process(ctx context.Context, job domain.Job) (domain.Res
 	if err != nil {
 		return domain.Result{}, err
 	}
-	defer os.RemoveAll(dir)
+	defer func() { _ = os.RemoveAll(dir) }()
 
 	videoPath := filepath.Join(dir, job.LocalVideoName())
 	if err := uc.storage.Download(ctx, job.ObjectKey, videoPath); err != nil {

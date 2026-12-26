@@ -27,7 +27,7 @@ func TestArchiveWritesAllFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer reader.Close()
+	defer func() { _ = reader.Close() }()
 	if len(reader.File) != 2 || reader.File[0].Name != "frame_0001.png" {
 		t.Errorf("zip entries = %v", reader.File)
 	}

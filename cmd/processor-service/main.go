@@ -82,7 +82,7 @@ func run() error {
 			slog.Error("metrics server failed", "error", err)
 		}
 	}()
-	defer server.Shutdown(context.Background())
+	defer func() { _ = server.Shutdown(context.Background()) }()
 
 	slog.Info("processor-service consuming", "queue", uploadedQueue, "concurrency", cfg.Concurrency)
 	broker.Consume(ctx, uploadedQueue, cfg.Concurrency, func(ctx context.Context, routingKey string, body []byte) error {
